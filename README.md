@@ -2,6 +2,8 @@
 
 一个具有毛玻璃质感的任务管理应用。
 
+![screenshot](image.png)
+
 ## 技术栈
 
 - Vue 3 (Composition API, `<script setup>`)
