@@ -1,0 +1,63 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  /* iOS 18 风格 — 浓郁、有层次的渐变背景 */
+  /* 多个彩色光斑叠加，为液态玻璃提供丰富的"透视"色彩 */
+  background:
+    /* 右上暖光 — 品红/珊瑚 */
+    radial-gradient(ellipse 80% 60% at 85% 15%, #f095c0 0%, transparent 55%),
+    /* 左下冷光 — 深蓝紫 */
+    radial-gradient(ellipse 70% 70% at 15% 85%, #7b5ce7 0%, transparent 55%),
+    /* 左上 — 青色光 */
+    radial-gradient(ellipse 50% 50% at 10% 10%, #4ec5e8 0%, transparent 60%),
+    /* 右下 — 暖金 */
+    radial-gradient(ellipse 50% 40% at 90% 90%, #f5b860 0%, transparent 60%),
+    /* 基底色 */
+    linear-gradient(160deg, #191624 0%, #1a1728 30%, #181f2e 60%, #1a1625 100%);
+  background-attachment: fixed;
+
+  color: #1c1c1e;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 全局 keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+}
+
+/* 背景光斑缓慢呼吸动画 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(180,140,255,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 70% 60%, rgba(255,160,120,0.12) 0%, transparent 60%);
+  animation: shimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
