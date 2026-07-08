@@ -1,6 +1,6 @@
 <template>
   <li class="task-item" :class="{ done: task.done }">
-    <!-- Notion 风格圆形 checkbox -->
+    <!-- 圆形 checkbox -->
     <button
       class="checkbox"
       :class="{ checked: task.done }"
@@ -182,7 +182,7 @@ function cancelEdit() {
 }
 
 /* ========================================
-   Notion 风格圆形 Checkbox
+   圆形 Checkbox
    ======================================== */
 .checkbox {
   width: 22px;
